@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src https://fortaleza-licencas.fortalezadigitalsecurity.workers.dev; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Assinatura — Fortaleza Digital Security</title>
+<link rel="stylesheet" href="assinar.css">
+</head>
+<body>
+<main>
+  <p class="marca">Fortaleza Digital Security</p>
+  <h1 id="titulo">Assinatura</h1>
+  <p id="aviso" role="status">Carregando...</p>
+
+  <div id="conteudo" hidden>
+    <p id="situacao"></p>
+    <section>
+      <h2>1. Escolha os meses</h2>
+      <div class="contador">
+        <button type="button" id="menos" aria-label="Menos um mês">−</button>
+        <output id="meses">1 mês</output>
+        <button type="button" id="mais" aria-label="Mais um mês">+</button>
+      </div>
+      <p class="total">Total: <strong id="total"></strong></p>
+    </section>
+    <section>
+      <h2>2. Pague por Pix</h2>
+      <canvas id="qr" aria-label="QR Code do Pix"></canvas>
+      <p>Quem recebe: <strong id="recebedor"></strong></p>
+      <textarea id="copia" readonly rows="4" aria-label="Pix copia e cola"></textarea>
+      <button type="button" id="copiar">Copiar código Pix</button>
+    </section>
+    <section>
+      <h2>3. Envie o comprovante</h2>
+      <label>Seu nome<input id="nome" autocomplete="name" maxlength="60"></label>
+      <label>WhatsApp com DDD<input id="whatsapp" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="64 99999-8888"></label>
+      <label>Foto ou print do comprovante<input id="arquivo" type="file" accept="image/jpeg,image/png"></label>
+      <button type="button" id="enviar">Pedir liberação</button>
+      <p id="resultado" role="status"></p>
+      <p class="fraco">A liberação é feita depois que o pagamento for conferido no banco. Guardamos o código do aparelho, seu nome, WhatsApp e o comprovante só para isso.</p>
+    </section>
+  </div>
+  <p><a id="suporte" hidden rel="noopener">Falar no WhatsApp</a></p>
+</main>
+<script src="qr.js"></script>
+<script src="assinar.js"></script>
+</body>
+</html>
