@@ -7,7 +7,9 @@
   const base = { app_id: dados.get('app') || '', aparelho: dados.get('aparelho') || '' };
   const reais = (c) => (c / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
   let opcoes = [];
-  let meses = 1;
+  // Os meses ficam no endereco: se a pagina recarregar depois de ir ao banco,
+  // a escolha continua a mesma.
+  let meses = Math.floor(Number(dados.get('meses'))) || 1;
 
   async function chamar(rota, corpo) {
     const r = await fetch(SERVIDOR + rota, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) });
@@ -25,6 +27,8 @@
 
   function mostrar() {
     const o = opcoes[meses - 1];
+    dados.set('meses', String(meses));
+    history.replaceState(null, '', '#' + dados.toString());
     $('meses').textContent = meses === 1 ? '1 mês' : meses + ' meses';
     $('total').textContent = reais(o.valor);
     $('copia').value = o.pix;
@@ -94,6 +98,7 @@
     if (r.pedido && r.pedido.status === 'pendente' && r.pedido.meses) partes.push('Já existe um pedido de ' + r.pedido.meses + ' mês(es) esperando conferência. Enviar de novo substitui o anterior.');
     $('situacao').textContent = partes.join(' ');
     opcoes = r.opcoes;
+    meses = Math.min(opcoes.length, Math.max(1, meses));
     $('recebedor').textContent = r.recebedor;
     $('aviso').hidden = true;
     $('conteudo').hidden = false;
