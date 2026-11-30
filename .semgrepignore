@@ -1,0 +1,5 @@
+# Falsos positivos conferidos em 29/11/2026.
+# firebase-config.js: a apiKey do Firebase web e publica por desenho (identifica o projeto
+# no navegador). A protecao real e a restricao por dominio no Google Cloud + regras do Firestore.
+# Segredo de verdade (ex.: chave do ImgBB) nao fica neste repositorio: mora no servidor.
+firebase-config.js
