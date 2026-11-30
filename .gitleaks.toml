@@ -1,0 +1,10 @@
+title = "Fortaleza Digital - gitleaks"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Chave web do Firebase em firebase-config.js: publica por desenho (identifica o projeto no navegador). Conferido em 29/11/2026. Vale so para este arquivo e so para o formato AIza; qualquer outro segredo continua sendo detectado. A protecao real e a restricao da chave por dominio no Google Cloud e as regras do Firestore."
+condition = "AND"
+paths = ['''(^|/)firebase-config\.js$''']
+regexes = ['''AIza[0-9A-Za-z_\-]{35}''']
